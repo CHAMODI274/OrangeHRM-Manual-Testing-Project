@@ -1,0 +1,23 @@
+Data ID,Category,Data item,Value,Used in
+TD_001,Login,Valid admin,Admin / admin123,Valid login and Admin-level cases
+TD_002,Login,Invalid username,WrongUser,"TC_LOGIN_003, 004"
+TD_003,Login,Invalid password,wrong123,"TC_LOGIN_002, 004"
+TD_004,Login,Username with spaces, Admin ',TC_LOGIN_008
+TD_005,Login,Password in capitals,ADMIN123,TC_LOGIN_009
+TD_006,PIM,Test employee name,QA / Test / Employee,"PIM, Admin and Leave cases"
+TD_007,PIM,Second test employee,QA / Test / Supervisor,TC_PIM_035
+TD_008,PIM,Non-existing Employee Id,ZZ99999,TC_PIM_011
+TD_009,PIM,Long name,The letter A repeated 100 times,TC_PIM_004
+TD_010,Admin,Test ESS username,qa_user01,Admin and Leave cases
+TD_011,Admin,Test ESS password,Set at run time; meets the password policy,Admin and Leave cases
+TD_012,Admin,Weak password,password,TC_ADMIN_004
+TD_013,Admin,Reference entries,"QA Intern Test, QA Grade, QA Location, QA Unit",Admin cases
+TD_014,Files,Valid photo,"JPG under 1MB, 200x200px",TC_PIM_005
+TD_015,Files,Oversized image,Image of about 2MB,"TC_PIM_006, TC_ADMIN_023"
+TD_016,Files,Attachment or contract,PDF under 1MB,"TC_PIM_007, 031, 038"
+TD_017,Files,Valid CSV,Sample CSV with 2 dummy employees,TC_PIM_023
+TD_018,Files,Invalid CSV,Missing Last Name; date 25/03/2000,TC_PIM_024
+TD_019,Leave,Test Leave Type,QA Leave,Leave cases
+TD_020,Leave,Entitlement,10 days (1 day for the balance limit case),"TC_LEAVE_001, 005"
+TD_021,Dates,Day above 12 (yyyy-dd-mm),2000-25-03,"TC_PIM_014, TC_LEAVE_022"
+TD_022,PIM,"Contact, passport and bank details",Made-up values only,"TC_PIM_026, 029, 034"
