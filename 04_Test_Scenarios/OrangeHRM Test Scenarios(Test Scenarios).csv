@@ -1,0 +1,200 @@
+Scenario ID,Module,Test Scenario,Type,Priority,Requirement ID
+TS_LOGIN_001,Login,Verify login with a valid username and password,Positive,High,FR-LOGIN-03
+TS_LOGIN_002,Login,Verify login is rejected with a valid username and invalid password,Negative,High,"FR-LOGIN-04, NFR-01"
+TS_LOGIN_003,Login,Verify login is rejected with an invalid username and valid password,Negative,High,"FR-LOGIN-04, NFR-01"
+TS_LOGIN_004,Login,Verify login is rejected when both username and password are invalid,Negative,Medium,FR-LOGIN-04
+TS_LOGIN_005,Login,Verify validation messages when username and/or password are empty,Negative,High,FR-LOGIN-02
+TS_LOGIN_006,Login,Verify handling of leading and trailing spaces in username and password,Boundary,Low,Extra coverage
+TS_LOGIN_007,Login,Verify case sensitivity of username and password,Negative,Medium,Extra coverage
+TS_LOGIN_008,Login,Verify password characters are masked,UI / Security,Medium,Extra coverage
+TS_LOGIN_009,Login,Verify login can be submitted using the Enter key,Usability,Low,Extra coverage
+TS_LOGIN_010,Login,"Verify the ""Forgot your password?"" link opens the reset password page",Positive,Medium,FR-LOGIN-05
+TS_LOGOUT_001,Logout,Verify logout from the user menu returns to the login page,Positive,High,FR-LOGIN-06
+TS_LOGOUT_002,Logout,Verify the browser Back button does not restore access after logout,Security,High,FR-LOGIN-06
+TS_LOGOUT_003,Logout,Verify opening an internal page URL after logout redirects to login,Security,High,FR-LOGIN-06
+TS_PIM_001,PIM,Verify adding an employee with valid mandatory details,Positive,High,FR-PIM-05
+TS_PIM_002,PIM,Verify validation when First Name or Last Name is empty,Negative,High,FR-PIM-05
+TS_PIM_003,PIM,Verify a duplicate Employee ID is rejected,Negative,High,FR-PIM-06
+TS_PIM_004,PIM,Verify maximum length handling of name and Employee ID fields,Boundary,Medium,Extra coverage
+TS_PIM_005,PIM,Verify uploading a photo of a supported type and size,Positive,Low,"FR-PIM-07, NFR-05"
+TS_PIM_006,PIM,Verify an unsupported or oversized photo is rejected,Negative,Medium,"FR-PIM-07, NFR-05"
+TS_PIM_007,PIM,Verify creating login details while adding an employee,Positive,High,FR-PIM-08
+TS_PIM_008,PIM,Verify searching the employee list by name and by Employee ID,Positive,High,"FR-PIM-02, NFR-03"
+TS_PIM_009,PIM,Verify a search with no matching employee shows a no-records message,Negative,Medium,FR-PIM-02
+TS_PIM_010,PIM,Verify the Reset button clears the search filters,Usability,Low,FR-PIM-02
+TS_PIM_011,PIM,Verify editing and saving an employee's personal details,Positive,High,FR-PIM-15
+TS_PIM_012,PIM,Verify deleting an employee after confirming,Positive,High,FR-PIM-04
+TS_PIM_013,PIM,Verify cancelling a delete keeps the employee record,Negative,Medium,FR-PIM-04
+TS_ADMIN_001,Admin,Verify adding a system user with valid details,Positive,High,FR-ADM-03
+TS_ADMIN_002,Admin,Verify validation when mandatory user fields are empty,Negative,High,FR-ADM-04
+TS_ADMIN_003,Admin,Verify a duplicate username is rejected,Negative,High,FR-ADM-03
+TS_ADMIN_004,Admin,Verify username and password length and strength rules,Boundary,Medium,"FR-ADM-05, NFR-02"
+TS_ADMIN_005,Admin,Verify mismatched Password and Confirm Password are rejected,Negative,High,FR-ADM-03
+TS_ADMIN_006,Admin,"Verify searching users by username, role, employee name and status",Positive,High,"FR-ADM-02, NFR-03"
+TS_ADMIN_007,Admin,Verify editing a user's role and status,Positive,High,FR-ADM-06
+TS_ADMIN_008,Admin,Verify a disabled user cannot log in,Security,High,Extra coverage
+TS_ADMIN_009,Admin,Verify an ESS user cannot access the Admin module,Security,High,Extra coverage
+TS_ADMIN_010,Admin,Verify deleting a system user after confirming,Positive,Medium,FR-ADM-08
+TS_ADMIN_011,Admin,Verify adding a job title with valid details,Positive,Medium,FR-ADM-09
+TS_ADMIN_012,Admin,Verify a duplicate job title is rejected,Negative,Low,FR-ADM-09
+TS_LEAVE_001,Leave,Verify adding a leave entitlement to an employee,Positive,High,FR-LV-06
+TS_LEAVE_002,Leave,Verify applying for leave with valid dates and sufficient balance,Positive,High,"FR-LV-01, FR-LV-03"
+TS_LEAVE_003,Leave,Verify validation when Leave Type or dates are empty,Negative,High,FR-LV-01
+TS_LEAVE_004,Leave,Verify a To Date earlier than the From Date is rejected,Negative,High,FR-LV-01
+TS_LEAVE_005,Leave,Verify applying for more days than the available balance,Boundary,High,FR-LV-02
+TS_LEAVE_006,Leave,Verify overlapping leave requests are prevented,Negative,High,Extra coverage
+TS_LEAVE_007,Leave,Verify leave day calculation across weekends and holidays,Boundary,Medium,"FR-LV-14, FR-LV-15, FR-LV-18"
+TS_LEAVE_008,Leave,Verify an admin can approve a pending leave request,Positive,High,Unconfirmed (spec 2.4.6 note)
+TS_LEAVE_009,Leave,Verify an admin can reject a pending leave request,Positive,High,Unconfirmed (spec 2.4.6 note)
+TS_LEAVE_010,Leave,Verify an employee can cancel their own pending request,Positive,Medium,FR-LV-05
+TS_LEAVE_011,Leave,"Verify the leave balance updates after apply, approve, reject and cancel",Positive,High,"FR-LV-02, FR-LV-10"
+TS_LEAVE_012,Leave,Verify filtering the leave list by date range and status,Positive,Medium,"FR-LV-16, NFR-03"
+TS_LOGIN_011,Login,Verify the login form shows Username and Password fields,UI,Medium,FR-LOGIN-01
+TS_ADMIN_013,Admin,Verify the user list shows all required columns,UI,Medium,FR-ADM-01
+TS_ADMIN_014,Admin,Verify changing a password using the Change Password checkbox,Positive,High,FR-ADM-07
+TS_ADMIN_015,Admin,Verify adding a Pay Grade by name,Positive,Medium,FR-ADM-10
+TS_ADMIN_016,Admin,Verify adding a currency with salary range to a Pay Grade,Positive,Medium,FR-ADM-11
+TS_ADMIN_017,Admin,"Verify add, edit and delete of Employment Status, Job Categories and Work Shifts",Positive,Medium,FR-ADM-12
+TS_ADMIN_018,Admin,Verify mandatory fields when adding a Work Shift,Negative,Medium,FR-ADM-13
+TS_ADMIN_019,Admin,"Verify editing General Information, with Organization Name required",Positive,Medium,FR-ADM-14
+TS_ADMIN_020,Admin,Verify adding a Location with mandatory fields,Positive,Medium,FR-ADM-15
+TS_ADMIN_021,Admin,Verify viewing and editing the Organization Structure,Positive,Low,FR-ADM-16
+TS_ADMIN_022,Admin,"Verify add, edit and delete of reference lists (Skills, Education, Nationalities etc.)",Positive,Low,FR-ADM-17
+TS_ADMIN_023,Admin,Verify branding colours and logo/banner upload limits,Boundary,Low,"FR-ADM-18, NFR-05"
+TS_ADMIN_024,Admin,Verify enabling and disabling a module,Positive,Medium,FR-ADM-19
+TS_ADMIN_025,Admin,Verify LDAP settings and the Test Connection option,Positive,Low,FR-ADM-20
+TS_PIM_014,PIM,Verify the Employee List shows all required columns,UI,Medium,FR-PIM-01
+TS_PIM_015,PIM,Verify sorting the Employee List by each sortable column,Positive,Medium,FR-PIM-03
+TS_PIM_016,PIM,Verify creating a custom Employee Report,Positive,Medium,FR-PIM-09
+TS_PIM_017,PIM,"Verify viewing, editing and deleting a saved report",Positive,Medium,FR-PIM-10
+TS_PIM_018,PIM,Verify showing and hiding optional Personal Details fields,Positive,Low,FR-PIM-11
+TS_PIM_019,PIM,"Verify adding custom fields, up to the limit of 10",Boundary,Low,FR-PIM-12
+TS_PIM_020,PIM,"Verify CSV import rules: size, record count, mandatory fields and date format",Boundary,Medium,"FR-PIM-13, NFR-05"
+TS_PIM_021,PIM,"Verify add, edit and delete of Reporting Methods and Termination Reasons",Positive,Low,FR-PIM-14
+TS_PIM_022,PIM,Verify editing Contact Details,Positive,Medium,FR-PIM-16
+TS_PIM_023,PIM,Verify adding an Emergency Contact,Positive,Medium,FR-PIM-17
+TS_PIM_024,PIM,Verify adding a Dependent,Positive,Medium,FR-PIM-18
+TS_PIM_025,PIM,Verify adding an Immigration record,Positive,Low,FR-PIM-19
+TS_PIM_026,PIM,Verify editing Job details,Positive,High,FR-PIM-20
+TS_PIM_027,PIM,Verify adding Employment Contract details,Positive,Low,FR-PIM-21
+TS_PIM_028,PIM,Verify terminating an employee's employment,Positive,High,FR-PIM-22 (to be verified)
+TS_PIM_029,PIM,Verify adding a Salary Component,Positive,Medium,FR-PIM-23
+TS_PIM_030,PIM,Verify adding Direct Deposit details,Positive,Low,FR-PIM-24
+TS_PIM_031,PIM,Verify assigning a Supervisor and a Subordinate,Positive,Medium,FR-PIM-25
+TS_PIM_032,PIM,Verify adding Qualification records,Positive,Medium,FR-PIM-26
+TS_PIM_033,PIM,Verify adding a Membership record,Positive,Low,FR-PIM-27
+TS_PIM_034,PIM,Verify attachment upload and the 1MB limit on profile tabs,Boundary,Medium,"FR-PIM-28, NFR-05"
+TS_LEAVE_013,Leave,"Verify filtering My Leave by date, status and type",Positive,Medium,FR-LV-04
+TS_LEAVE_014,Leave,Verify adding entitlements to multiple employees with the matching count,Positive,Medium,FR-LV-07
+TS_LEAVE_015,Leave,Verify an employee can view their entitlements and total days,Positive,Medium,FR-LV-08
+TS_LEAVE_016,Leave,Verify generating Leave Usage reports by type and by employee,Positive,Medium,FR-LV-09
+TS_LEAVE_017,Leave,Verify history remains after a Leave Type is deleted,Data integrity,Medium,"FR-LV-11, NFR-04"
+TS_LEAVE_018,Leave,Verify configuring the Leave Period and its calculated End Date,Positive,Medium,FR-LV-12
+TS_LEAVE_019,Leave,Verify adding a Leave Type,Positive,Medium,FR-LV-13
+TS_LEAVE_020,Leave,"Verify Leave List actions: comment, details, PIM view and cancel",Positive,Medium,FR-LV-17
+TS_LEAVE_021,Leave,Verify assigning leave on behalf of an employee,Positive,High,FR-LV-19
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
