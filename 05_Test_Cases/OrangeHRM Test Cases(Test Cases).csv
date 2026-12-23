@@ -1,0 +1,319 @@
+Test Case ID,Scenario ID,Title,Preconditions,Steps,Test Data,Expected Result,Actual Result,Status
+TC_LOGIN_001,TS_LOGIN_001,Valid login,On login page,"1. Enter username
+2. Enter password
+3. Click Login",Admin / admin123,Dashboard is displayed,,
+TC_LOGIN_002,TS_LOGIN_002,Invalid password,On login page,"1. Enter username
+2. Enter wrong password
+3. Click Login",Admin / wrong123,"""Invalid credentials"" is shown; user stays on login page",,
+TC_LOGIN_003,TS_LOGIN_003,Invalid username,On login page,"1. Enter wrong username
+2. Enter password
+3. Click Login",WrongUser / admin123,"""Invalid credentials"" is shown",,
+TC_LOGIN_004,TS_LOGIN_004,Both invalid,On login page,"1. Enter wrong username and password
+2. Click Login",WrongUser / wrong123,"""Invalid credentials"" is shown",,
+TC_LOGIN_005,TS_LOGIN_005,Both fields empty,On login page,"1. Leave both fields empty
+2. Click Login",(none),"""Required"" is shown under both fields",,
+TC_LOGIN_006,TS_LOGIN_005,Empty password,On login page,"1. Enter username only
+2. Click Login",Admin / (empty),"""Required"" is shown under Password",,
+TC_LOGIN_007,TS_LOGIN_005,Empty username,On login page,"1. Enter password only
+2. Click Login",(empty) / admin123,"""Required"" is shown under Username",,
+TC_LOGIN_008,TS_LOGIN_006,Spaces around username,On login page,"1. Enter username with spaces before and after
+2. Enter password
+3. Click Login",""" Admin "" / admin123",As per specification; record as a gap if not stated,,
+TC_LOGIN_009,TS_LOGIN_007,Password case sensitivity,On login page,"1. Enter username
+2. Enter password in capitals
+3. Click Login",Admin / ADMIN123,Login is rejected,,
+TC_LOGIN_010,TS_LOGIN_008,Password masking,On login page,1. Type in the Password field,admin123,Characters are masked,,
+TC_LOGIN_011,TS_LOGIN_009,Submit with Enter key,On login page,"1. Enter valid credentials
+2. Press Enter",Admin / admin123,Dashboard is displayed,,
+TC_LOGIN_012,TS_LOGIN_010,Forgot password link,On login page,"1. Click ""Forgot your password?""",(none),Reset password page is displayed,,
+TC_LOGOUT_001,TS_LOGOUT_001,Logout,Logged in,"1. Open the user menu
+2. Click Logout",(none),Login page is displayed,,
+TC_LOGOUT_002,TS_LOGOUT_002,Back button after logout,Just logged out,"1. Click the browser Back button
+2. Try to open a menu item",(none),No access; user is returned to login,,
+TC_LOGOUT_003,TS_LOGOUT_003,Direct URL after logout,Just logged out; dashboard URL copied earlier,"1. Paste the dashboard URL
+2. Press Enter",Dashboard URL,Redirected to login page,,
+TC_PIM_001,TS_PIM_001,Add employee with valid details,Logged in as Admin; Add Employee open,"1. Enter first, middle and last name
+2. Click Save",QA / Test / Employee,Employee is saved and the profile opens,,
+TC_PIM_002,TS_PIM_002,Empty name fields,Add Employee open,"1. Leave First and Last Name empty
+2. Click Save",(none),Required validation is shown; nothing is saved,,
+TC_PIM_003,TS_PIM_003,Duplicate Employee Id,An employee with a known Id exists,"1. Enter a name
+2. Replace the Id with the existing one
+3. Click Save",Existing Id,Duplicate Id message is shown; nothing is saved,,
+TC_PIM_004,TS_PIM_004,Very long names,Add Employee open,"1. Enter 100 characters in each name field
+2. Click Save",100-character strings,Length is limited with a clear message; page layout does not break,,
+TC_PIM_005,TS_PIM_005,Valid photo upload,Add Employee open,"1. Enter a name
+2. Upload photo
+3. Click Save","JPG, under 1MB, 200x200px",Employee is saved with the photo,,
+TC_PIM_006,TS_PIM_006,Oversized photo,Add Employee open,1. Upload a photo over 1MB,"JPG, about 2MB",Upload is rejected with a size message,,
+TC_PIM_007,TS_PIM_006,Unsupported file type,Add Employee open,1. Upload a non-image file,PDF file,Upload is rejected with a file type message,,
+TC_PIM_008,TS_PIM_007,Create login details,Add Employee open,"1. Enter a name
+2. Turn on Create Login Details
+3. Enter username and password
+4. Save
+5. Log out and log in as the new user",Unique username; strong password,Employee is saved and the new user can log in,,
+TC_PIM_009,TS_PIM_008,Search by name,Test employee exists,"1. Type the name and select it
+2. Click Search",Test employee name,The matching employee is listed,,
+TC_PIM_010,TS_PIM_008,Search by Id,Test employee exists,"1. Enter Employee Id
+2. Click Search",Test employee Id,Only the matching employee is listed,,
+TC_PIM_011,TS_PIM_009,No matching record,Employee List open,"1. Enter a non-existing Id
+2. Click Search",ZZ99999,No records message is shown,,
+TC_PIM_012,TS_PIM_010,Reset filters,Filters filled in,1. Click Reset,Any filter values,Filters are cleared and the full list returns,,
+TC_PIM_013,TS_PIM_011,Edit personal details,Test employee profile open,"1. Change Nationality and Marital Status
+2. Save
+3. Refresh",Sri Lankan / Single,Changes remain after refresh,,
+TC_PIM_014,TS_PIM_011,Date of Birth in the active date format,Date format is yyyy-dd-mm; profile open,"1. Enter a Date of Birth with a day above 12
+2. Save
+3. Refresh",2000-25-03,Date is saved and shown as 25 March 2000,,
+TC_PIM_015,TS_PIM_012,Delete employee,Test employee exists,"1. Search the employee
+2. Click the delete icon
+3. Confirm",Test employee,Employee is removed from the list,,
+TC_PIM_016,TS_PIM_013,Cancel delete,Test employee exists,"1. Click the delete icon
+2. Cancel",Test employee,Employee remains in the list,,
+TC_PIM_017,TS_PIM_014,Employee List columns,Logged in as Admin,1. Open Employee List,(none),"Id, First (& Middle) Name, Last Name, Job Title, Employment Status, Sub Unit, Supervisor and Actions are shown",,
+TC_PIM_018,TS_PIM_015,Sort columns,Employee List has several records,"1. Sort each sortable column ascending
+2. Sort descending",(none),Records are ordered correctly both ways,,
+TC_PIM_019,TS_PIM_016,Create a report,PIM > Reports open,"1. Click Add
+2. Enter name, criteria and display fields
+3. Save",QA Report; First and Last Name,Report is saved and shows the chosen fields,,
+TC_PIM_020,TS_PIM_017,"View, edit and delete a report",QA Report exists,"1. View the report
+2. Edit its name and save
+3. Delete and confirm",QA Report,Each action is reflected in the report list,,
+TC_PIM_021,TS_PIM_018,Show and hide optional fields,PIM > Configuration open,"1. Turn on a field option and save
+2. Check Personal Details
+3. Turn it off and check again",Show SSN,Field appears when on and is hidden when off,,
+TC_PIM_022,TS_PIM_019,Custom field limit,Custom Fields open,"1. Add fields until there are 10
+2. Try to add another",Field names QA1 to QA10,No more than 10 fields can be added,,
+TC_PIM_023,TS_PIM_020,Valid CSV import,Data Import open,"1. Download the sample CSV
+2. Add test rows
+3. Upload",2 valid records,Both employees are imported,,
+TC_PIM_024,TS_PIM_020,Invalid CSV import,Data Import open,1. Upload a CSV with a missing Last Name and a wrong date format,Date 25/03/2000,Invalid data is rejected with a message,,
+TC_PIM_025,TS_PIM_021,Reporting Methods and Termination Reasons,PIM > Configuration open,"1. Add, edit and delete an entry in each list",QA entry,Each action is saved,,
+TC_PIM_026,TS_PIM_022,Edit Contact Details,Test employee profile open,"1. Enter address, mobile and work email
+2. Save and refresh",Dummy contact data,Details remain saved,,
+TC_PIM_027,TS_PIM_023,Add Emergency Contact,Test employee profile open,"1. Add contact
+2. Enter name and relationship
+3. Save",Test Contact / Parent,Contact is listed,,
+TC_PIM_028,TS_PIM_024,Add Dependent,Test employee profile open,"1. Add dependent
+2. Enter name and relationship
+3. Save",Test Child / Child,Dependent is listed,,
+TC_PIM_029,TS_PIM_025,Add Immigration record,Test employee profile open,"1. Choose Passport
+2. Enter number and dates
+3. Save",Dummy passport number,Record is listed,,
+TC_PIM_030,TS_PIM_026,Edit Job details,Test employee profile open,"1. Set joined date, job title and status
+2. Save and refresh",Available values,Job details remain saved,,
+TC_PIM_031,TS_PIM_027,Add contract details,Job tab open,"1. Turn on contract details
+2. Enter start and end dates
+3. Attach file and save",PDF under 1MB,Contract dates and file are saved,,
+TC_PIM_032,TS_PIM_028,Terminate employment,Own test employee; Job tab open,"1. Click Terminate Employment
+2. Complete the form and save",Date and reason,Employee is marked as terminated (flow to be verified),,
+TC_PIM_033,TS_PIM_029,Add Salary Component,Test employee profile open,"1. Add component
+2. Enter name, currency and amount
+3. Save",Basic / LKR / 1000,Component is listed,,
+TC_PIM_034,TS_PIM_030,Add Direct Deposit,Salary Component form open,"1. Turn on Direct Deposit
+2. Enter details and save",Dummy account and routing numbers,Deposit details are saved,,
+TC_PIM_035,TS_PIM_031,Assign Supervisor and Subordinate,Two test employees exist,"1. Open Report-to
+2. Add a supervisor and a subordinate
+3. Save",Name; Direct method,Both relationships are listed,,
+TC_PIM_036,TS_PIM_032,Add Qualification records,Test employee profile open,"1. Add work experience, education, skill, language and license",Dummy values,Each record is listed,,
+TC_PIM_037,TS_PIM_033,Add Membership,Test employee profile open,"1. Add membership with payer, amount and dates
+2. Save",Available membership,Membership is listed,,
+TC_PIM_038,TS_PIM_034,Attachment size limit,Test employee profile open,"1. Upload a file under 1MB with a comment
+2. Upload a file over 1MB",500KB and 2MB files,First is saved; second is rejected,,
+TC_ADMIN_001,TS_ADMIN_001,Add system user,Logged in as Admin; test employee exists,"1. Open User Management > Add
+2. Fill all fields
+3. Save",qa_user01; ESS; Enabled; strong password,User is saved and listed,,
+TC_ADMIN_002,TS_ADMIN_002,Empty mandatory fields,Add User form open,1. Click Save,(none),Required message under every field,,
+TC_ADMIN_003,TS_ADMIN_003,Duplicate username,qa_user01 exists,1. Add another user with the same username,qa_user01,Duplicate message is shown; user is not saved,,
+TC_ADMIN_004,TS_ADMIN_004,Weak password,Add User form open,"1. Enter a password missing uppercase, number and symbol",password,Password policy message is shown,,
+TC_ADMIN_005,TS_ADMIN_005,Password mismatch,Add User form open,1. Enter different Password and Confirm Password,Two different strong passwords,Mismatch message is shown,,
+TC_ADMIN_006,TS_ADMIN_006,Search users,qa_user01 exists,"1. Filter by each field separately
+2. Click Search","Username, role, name, status",Only matching users are listed,,
+TC_ADMIN_007,TS_ADMIN_007,Edit role and status,qa_user01 exists,"1. Edit the user
+2. Change role and status
+3. Save",Admin; Disabled,Form is pre-filled; changes are saved,,
+TC_ADMIN_008,TS_ADMIN_008,Disabled user login,qa_user01 is Disabled,"1. Log out
+2. Log in as qa_user01",Its credentials,Login is refused,,
+TC_ADMIN_009,TS_ADMIN_009,ESS access to Admin,Logged in as an ESS user,"1. Check the menu
+2. Paste an Admin page URL",Admin page URL,Admin menu is hidden and URL access is denied,,
+TC_ADMIN_010,TS_ADMIN_010,Delete user,qa_user01 exists,"1. Click delete
+2. Confirm",qa_user01,Confirmation appears; user is removed,,
+TC_ADMIN_011,TS_ADMIN_011,Add Job Title,Job Titles open,"1. Click Add
+2. Enter title
+3. Save",QA Intern Test,Title is listed,,
+TC_ADMIN_012,TS_ADMIN_012,Duplicate Job Title,QA Intern Test exists,1. Add the same title again,QA Intern Test,Duplicate is rejected,,
+TC_ADMIN_013,TS_ADMIN_013,User list columns,User Management open,1. Check the column headings,(none),"Username, User Role, Employee Name, Status and Actions are shown",,
+TC_ADMIN_014,TS_ADMIN_014,Change password,qa_user01 exists and is Enabled,"1. Edit user
+2. Tick Change Password
+3. Save new password
+4. Log in with it",New strong password,New password works,,
+TC_ADMIN_015,TS_ADMIN_015,Add Pay Grade,Pay Grades open,1. Add a name and save,QA Grade,Pay Grade is saved,,
+TC_ADMIN_016,TS_ADMIN_016,Add currency to Pay Grade,QA Grade exists,"1. Add currency with min and max
+2. Save",LKR; 1000; 2000,Currency and range are listed,,
+TC_ADMIN_017,TS_ADMIN_017,Job reference lists,Admin > Job open,"1. Add, edit and delete an entry in Employment Status, Job Categories and Work Shifts",QA entries,Each action is saved,,
+TC_ADMIN_018,TS_ADMIN_018,Work Shift mandatory fields,Add Work Shift open,"1. Leave Shift Name empty
+2. Save",(empty name),Required message is shown,,
+TC_ADMIN_019,TS_ADMIN_019,Organization name required,General Information in edit mode,"1. Clear Organization Name
+2. Save",(empty),Required message; nothing is changed,,
+TC_ADMIN_020,TS_ADMIN_020,Add Location,Locations open,"1. Enter name and country
+2. Save",QA Location; Sri Lanka,Location is listed,,
+TC_ADMIN_021,TS_ADMIN_021,Edit Organization Structure,Structure page open,"1. Add a test unit
+2. Edit it
+3. Delete it",QA Unit,Tree updates after each action,,
+TC_ADMIN_022,TS_ADMIN_022,Qualification lists and Nationalities,Admin open,"1. Add, edit and delete an entry in each list",QA entries,Each action is saved,,
+TC_ADMIN_023,TS_ADMIN_023,Branding upload limit,Corporate Branding open,"1. Upload an image over 1MB
+2. Do not publish",2MB PNG,Upload is rejected,,
+TC_ADMIN_024,TS_ADMIN_024,Disable a module,Module configuration open,"1. Turn a module off and save
+2. Check the menu
+3. Turn it on again",Time,"Menu item is hidden, then restored",,
+TC_ADMIN_025,TS_ADMIN_025,LDAP Test Connection,LDAP settings open,"1. Enter invalid server details
+2. Click Test Connection
+3. Do not save",invalid.local,A connection failure is reported,,
+TC_LEAVE_001,TS_LEAVE_001,Add entitlement,Logged in as Admin; test employee exists,"1. Leave > Add Entitlements
+2. Select employee, type, period
+3. Enter days and save",10 days,Entitlement is saved and listed,,
+TC_LEAVE_002,TS_LEAVE_002,Apply for leave,Test ESS user with entitlement logged in,"1. Open Apply
+2. Select type and dates
+3. Apply",1 working day,Request is submitted as Pending Approval,,
+TC_LEAVE_003,TS_LEAVE_003,Empty mandatory fields,Apply page open,1. Click Apply,(none),Required messages are shown,,
+TC_LEAVE_004,TS_LEAVE_004,To Date before From Date,Apply page open,"1. Enter a To Date earlier than From Date
+2. Apply",Two working dates,Date validation message is shown,,
+TC_LEAVE_005,TS_LEAVE_005,Exceed leave balance,ESS user with 1 day balance,"1. Check the displayed balance
+2. Apply for 3 days",3 working days,Balance is shown; insufficient balance is flagged,,
+TC_LEAVE_006,TS_LEAVE_006,Overlapping request,A request already exists,1. Apply for the same date again,Same date,Overlap is prevented with a message,,
+TC_LEAVE_007,TS_LEAVE_007,Weekend and holiday calculation,Work week and test holiday set,"1. Apply across a weekend and the holiday
+2. Check Duration",Friday to Tuesday,Non-working days are excluded; record holiday handling,,
+TC_LEAVE_008,TS_LEAVE_008,Approve request,Pending request; approver account,"1. Open Leave List
+2. Approve",Pending request,Status becomes Scheduled or Taken,,
+TC_LEAVE_009,TS_LEAVE_009,Reject request,Pending request; approver account,"1. Open Leave List
+2. Reject",Pending request,Status becomes Rejected,,
+TC_LEAVE_010,TS_LEAVE_010,Cancel pending request,ESS user has a pending request,"1. Open My Leave
+2. Cancel",Pending request,Status becomes Cancelled,,
+TC_LEAVE_011,TS_LEAVE_011,Balance updates,ESS user with entitlement,"1. Note balance
+2. Apply, then check report
+3. Cancel, then check again",1 day,Pending and Balance figures update correctly,,
+TC_LEAVE_012,TS_LEAVE_012,Filter Leave List,Requests exist,"1. Filter by date range and status
+2. Search",Pending Approval,Only matching requests are listed,,
+TC_LEAVE_013,TS_LEAVE_013,Filter My Leave,ESS user has requests,"1. Filter by date, status and type",Known request,Only matching requests are listed,,
+TC_LEAVE_014,TS_LEAVE_014,Bulk entitlement,Admin; Add Entitlements open,"1. Choose multiple employees
+2. Filter by Sub Unit
+3. Check the count without saving",A small Sub Unit,Matching employee count updates,,
+TC_LEAVE_015,TS_LEAVE_015,View own entitlements,ESS user with entitlement,"1. Open My Entitlements
+2. Filter by type and period",Test leave type,Entitlements and total days are correct,,
+TC_LEAVE_016,TS_LEAVE_016,Usage reports,Admin; Leave Reports open,"1. Generate by Leave Type
+2. Generate by Employee",Test type and employee,Both reports show correct figures,,
+TC_LEAVE_017,TS_LEAVE_017,Deleted Leave Type history,Own test type with usage,"1. Delete the type
+2. Run the usage report",QA Leave,"History remains, labelled (Deleted)",,
+TC_LEAVE_018,TS_LEAVE_018,Leave Period,Leave Period page open,"1. Change start month and day
+2. Check End Date
+3. Do not save",1 Apr 2026,End Date is calculated as 31 March,,
+TC_LEAVE_019,TS_LEAVE_019,Add Leave Type,Leave Types open,"1. Add name and situational option
+2. Save",QA Leave; No,Leave Type is listed,,
+TC_LEAVE_020,TS_LEAVE_020,Leave List actions,A test request exists,"1. Add comment
+2. View details
+3. View PIM info
+4. Cancel",Test request,Each action works,,
+TC_LEAVE_021,TS_LEAVE_021,Assign leave,Admin; employee has entitlement,"1. Open Assign Leave
+2. Enter employee, type, dates and comment
+3. Assign",1 working day,Leave is assigned and listed,,
+TC_LEAVE_022,TS_LEAVE_007,Holiday date format,Date format is yyyy-dd-mm,"1. Add a holiday with a day above 12
+2. Save and reopen",A test date on the 25th,Saved date matches the entered date,,
+TC_LOGIN_013,TS_LOGIN_010,Request password reset,Forgot password page open,"1. Enter username
+2. Click Reset Password",Test user's username,Reset confirmation is shown,,
+TC_LOGIN_014,TS_LOGIN_011,Login form fields,Logged out,1. Open the application URL,(none),Username and Password fields and Login button are shown,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
